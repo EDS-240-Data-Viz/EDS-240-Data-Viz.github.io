@@ -7,10 +7,10 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-33269adcf1721b81efc5ea7fcfe7f0ee.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-4f49d933d7b24259f59a642e5d060301.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+  <meta name="generator" content="quarto-1.10.18">
 
   <title>EDS 240 – slides-choropleth</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,10 +22,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -194,8 +197,8 @@
       margin-right: 0; 
     }
   </style>
-  <link href="../../site_libs/countdown-0.4.0/countdown.css" rel="stylesheet">
-  <script src="../../site_libs/countdown-0.4.0/countdown.js"></script>
+  <link href="../../site_libs/countdown-0.6.0/countdown.css" rel="stylesheet">
+  <script src="../../site_libs/countdown-0.6.0/countdown.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -207,7 +210,7 @@
 <p><span class="custom-title">EDS 240: Lecture 5.2</span></p>
 <p><span class="custom-subtitle"><em>Colors &amp; Choropleths</em></span></p>
 <hr class="hr-teal">
-<p><span class="custom-subtitle3">Week 5 | February 4<sup>th</sup>, 2026</span></p>
+<p><span class="custom-subtitle3">Week 5 | February 3<sup>rd</sup>, 2027</span></p>
 </section>
 <section id="making-map" class="slide level2" data-menu-title="# Map #" data-background="#047C90">
 <h2></h2>
@@ -347,85 +350,85 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p><span class="body-text-s">Here, we’ll use the <code>{tigris}</code> package to import geometries for our US counties, then join it with our precipitation data:</span></p>
 <!-- CODE RENDERS ON SLIDE -->
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-2"><a></a><span class="do">##                                    setup                                 ----</span></span>
-<span id="cb1-3"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-4"><a></a></span>
-<span id="cb1-5"><a></a><span class="co">#..........................load packages.........................</span></span>
-<span id="cb1-6"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-7"><a></a><span class="fu">library</span>(tigris)</span>
-<span id="cb1-8"><a></a><span class="fu">library</span>(sf)</span>
-<span id="cb1-9"><a></a><span class="fu">library</span>(RColorBrewer)</span>
-<span id="cb1-10"><a></a><span class="fu">library</span>(scales)</span>
-<span id="cb1-11"><a></a></span>
-<span id="cb1-12"><a></a><span class="co">#.........................get shape data.........................</span></span>
-<span id="cb1-13"><a></a>county_geo <span class="ot">&lt;-</span> tigris<span class="sc">::</span><span class="fu">counties</span>(<span class="at">class =</span> <span class="st">"sf"</span>, <span class="at">cb =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="co"># cb = TRUE to use cartographic boundary files</span></span>
-<span id="cb1-14"><a></a>  </span>
-<span id="cb1-15"><a></a>  <span class="co"># transform CRS to USA Contiguous Albers Equal Area Conic ----</span></span>
-<span id="cb1-16"><a></a>  <span class="co"># see https://gis.stackexchange.com/questions/141580/which-projection-is-best-for-mapping-the-contiguous-united-states</span></span>
-<span id="cb1-17"><a></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="st">"ESRI:102003"</span>)</span>
-<span id="cb1-18"><a></a></span>
-<span id="cb1-19"><a></a><span class="co">#....................import precipitation data...................</span></span>
-<span id="cb1-20"><a></a>precip_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"week5"</span>, <span class="st">"data"</span>, <span class="st">"county-nov20-oct25-precip.csv"</span>), </span>
-<span id="cb1-21"><a></a>                        <span class="at">skip =</span> <span class="dv">3</span>)</span>
-<span id="cb1-22"><a></a></span>
-<span id="cb1-23"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-24"><a></a><span class="do">##                               data wrangling                             ----</span></span>
-<span id="cb1-25"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-26"><a></a>     </span>
-<span id="cb1-27"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-28"><a></a><span class="do">##  ~ wrangle geometries  ----</span></span>
-<span id="cb1-29"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-30"><a></a></span>
-<span id="cb1-31"><a></a>county_geo_wrangled <span class="ot">&lt;-</span> county_geo <span class="sc">|&gt;</span></span>
-<span id="cb1-32"><a></a>  </span>
-<span id="cb1-33"><a></a>  <span class="co"># clean up col names ----</span></span>
-<span id="cb1-34"><a></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-35"><a></a>  </span>
-<span id="cb1-36"><a></a>  <span class="co"># rename county &amp; state cols ----</span></span>
-<span id="cb1-37"><a></a>  <span class="fu">rename</span>(<span class="at">county =</span> namelsad, <span class="at">state =</span> state_name) <span class="sc">|&gt;</span></span>
-<span id="cb1-38"><a></a>  </span>
-<span id="cb1-39"><a></a>  <span class="co"># keep only 50 US states (minus AK &amp; HI) ----</span></span>
-<span id="cb1-40"><a></a>  <span class="fu">filter</span>(state <span class="sc">%in%</span> state.name) <span class="sc">|&gt;</span> <span class="co"># `state.name` is a build-in vector of the 50 US States</span></span>
-<span id="cb1-41"><a></a>  <span class="fu">filter</span>(<span class="sc">!</span>state <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Alaska"</span>, <span class="st">"Hawaii"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb1-42"><a></a>  </span>
-<span id="cb1-43"><a></a>  <span class="co"># capitalize "city" in county names (so that it matches those in `precip_data`) ----</span></span>
-<span id="cb1-44"><a></a>  <span class="fu">mutate</span>(<span class="at">county =</span> <span class="fu">str_replace</span>(<span class="at">string =</span> county, <span class="at">pattern =</span> <span class="st">" city"</span>, <span class="at">replacement =</span> <span class="st">" City"</span>))</span>
-<span id="cb1-45"><a></a></span>
-<span id="cb1-46"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-47"><a></a><span class="do">##  ~ wrangle precipitation data  ----</span></span>
-<span id="cb1-48"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-49"><a></a></span>
-<span id="cb1-50"><a></a>precip_wrangled <span class="ot">&lt;-</span> precip_data <span class="sc">|&gt;</span></span>
-<span id="cb1-51"><a></a>  </span>
-<span id="cb1-52"><a></a>  <span class="co"># clean up col names ----</span></span>
-<span id="cb1-53"><a></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-54"><a></a>  </span>
-<span id="cb1-55"><a></a>  <span class="co"># rename county col ----</span></span>
-<span id="cb1-56"><a></a>  <span class="fu">rename</span>(<span class="at">county =</span> name) <span class="sc">|&gt;</span></span>
-<span id="cb1-57"><a></a>  </span>
-<span id="cb1-58"><a></a>  <span class="co"># keep only US states (this will filter out DC) ----</span></span>
-<span id="cb1-59"><a></a>  <span class="fu">filter</span>(state <span class="sc">%in%</span> state.name) <span class="sc">|&gt;</span> </span>
-<span id="cb1-60"><a></a>  </span>
-<span id="cb1-61"><a></a>  <span class="co"># update county name so that it matches the spelling in `county_geo` df ----</span></span>
-<span id="cb1-62"><a></a>  <span class="fu">mutate</span>(<span class="at">county =</span> <span class="fu">str_replace</span>(<span class="at">string =</span> county, <span class="at">pattern =</span> <span class="st">"Dona Ana County"</span>, <span class="at">replacement =</span> <span class="st">"Doña Ana County"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-63"><a></a>  </span>
-<span id="cb1-64"><a></a>  <span class="co"># coerce precip &amp; 20th centruy avg from chr to numeric ----</span></span>
-<span id="cb1-65"><a></a>  <span class="fu">mutate</span>(<span class="at">value =</span> <span class="fu">as.numeric</span>(value),</span>
-<span id="cb1-66"><a></a>         <span class="at">x1901_2000_mean =</span> <span class="fu">as.numeric</span>(x1901_2000_mean)) <span class="sc">|&gt;</span></span>
-<span id="cb1-67"><a></a>  </span>
-<span id="cb1-68"><a></a>  <span class="co"># calculate % change in precip from 20th century avg ----</span></span>
-<span id="cb1-69"><a></a>  <span class="fu">mutate</span>(<span class="at">perc_change =</span> ((value <span class="sc">-</span> x1901_2000_mean)<span class="sc">/</span>x1901_2000_mean)<span class="sc">*</span><span class="dv">100</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-70"><a></a>  </span>
-<span id="cb1-71"><a></a>  <span class="co"># select, rename, reorder cols ----</span></span>
-<span id="cb1-72"><a></a>  <span class="fu">select</span>(id, state, county, <span class="at">mean_1901_2000 =</span> x1901_2000_mean, <span class="at">precip =</span> value, perc_change, anomaly_1901_2000_base_period)</span>
-<span id="cb1-73"><a></a></span>
-<span id="cb1-74"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-75"><a></a><span class="do">##  ~ join dfs  ----</span></span>
-<span id="cb1-76"><a></a><span class="do">##~~~~~~~~~~~~~~~~~~</span></span>
-<span id="cb1-77"><a></a></span>
-<span id="cb1-78"><a></a><span class="co"># join dfs (be sure to join precip TO sf object, not the other way around; see https://github.com/tidyverse/ggplot2/issues/3936 &amp; https://map-rfun.library.duke.edu/032_thematic_mapping_geom_sf.html)) -------</span></span>
-<span id="cb1-79"><a></a>joined_precip_geom <span class="ot">&lt;-</span> <span class="fu">full_join</span>(county_geo_wrangled, precip_wrangled) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="do">##                                    setup                                 ----</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">#..........................load packages.........................</span></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-7"><a aria-label="7"></a><span class="fu">library</span>(tigris)</span>
+<span id="cb1-8"><a aria-label="8"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-9"><a aria-label="9"></a><span class="fu">library</span>(RColorBrewer)</span>
+<span id="cb1-10"><a aria-label="10"></a><span class="fu">library</span>(scales)</span>
+<span id="cb1-11"><a aria-label="11"></a></span>
+<span id="cb1-12"><a aria-label="12"></a><span class="co">#.........................get shape data.........................</span></span>
+<span id="cb1-13"><a aria-label="13"></a>county_geo <span class="ot">&lt;-</span> tigris<span class="sc">::</span><span class="fu">counties</span>(<span class="at">class =</span> <span class="st">"sf"</span>, <span class="at">cb =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="co"># cb = TRUE to use cartographic boundary files</span></span>
+<span id="cb1-14"><a aria-label="14"></a>  </span>
+<span id="cb1-15"><a aria-label="15"></a>  <span class="co"># transform CRS to USA Contiguous Albers Equal Area Conic ----</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  <span class="co"># see https://gis.stackexchange.com/questions/141580/which-projection-is-best-for-mapping-the-contiguous-united-states</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  sf<span class="sc">::</span><span class="fu">st_transform</span>(<span class="st">"ESRI:102003"</span>)</span>
+<span id="cb1-18"><a aria-label="18"></a></span>
+<span id="cb1-19"><a aria-label="19"></a><span class="co">#....................import precipitation data...................</span></span>
+<span id="cb1-20"><a aria-label="20"></a>precip_data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"week5"</span>, <span class="st">"data"</span>, <span class="st">"county-nov20-oct25-precip.csv"</span>), </span>
+<span id="cb1-21"><a aria-label="21"></a>                        <span class="at">skip =</span> <span class="dv">3</span>)</span>
+<span id="cb1-22"><a aria-label="22"></a></span>
+<span id="cb1-23"><a aria-label="23"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-24"><a aria-label="24"></a><span class="do">##                               data wrangling                             ----</span></span>
+<span id="cb1-25"><a aria-label="25"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-26"><a aria-label="26"></a>     </span>
+<span id="cb1-27"><a aria-label="27"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-28"><a aria-label="28"></a><span class="do">##  ~ wrangle geometries  ----</span></span>
+<span id="cb1-29"><a aria-label="29"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-30"><a aria-label="30"></a></span>
+<span id="cb1-31"><a aria-label="31"></a>county_geo_wrangled <span class="ot">&lt;-</span> county_geo <span class="sc">|&gt;</span></span>
+<span id="cb1-32"><a aria-label="32"></a>  </span>
+<span id="cb1-33"><a aria-label="33"></a>  <span class="co"># clean up col names ----</span></span>
+<span id="cb1-34"><a aria-label="34"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-35"><a aria-label="35"></a>  </span>
+<span id="cb1-36"><a aria-label="36"></a>  <span class="co"># rename county &amp; state cols ----</span></span>
+<span id="cb1-37"><a aria-label="37"></a>  <span class="fu">rename</span>(<span class="at">county =</span> namelsad, <span class="at">state =</span> state_name) <span class="sc">|&gt;</span></span>
+<span id="cb1-38"><a aria-label="38"></a>  </span>
+<span id="cb1-39"><a aria-label="39"></a>  <span class="co"># keep only 50 US states (minus AK &amp; HI) ----</span></span>
+<span id="cb1-40"><a aria-label="40"></a>  <span class="fu">filter</span>(state <span class="sc">%in%</span> state.name) <span class="sc">|&gt;</span> <span class="co"># `state.name` is a build-in vector of the 50 US States</span></span>
+<span id="cb1-41"><a aria-label="41"></a>  <span class="fu">filter</span>(<span class="sc">!</span>state <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Alaska"</span>, <span class="st">"Hawaii"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb1-42"><a aria-label="42"></a>  </span>
+<span id="cb1-43"><a aria-label="43"></a>  <span class="co"># capitalize "city" in county names (so that it matches those in `precip_data`) ----</span></span>
+<span id="cb1-44"><a aria-label="44"></a>  <span class="fu">mutate</span>(<span class="at">county =</span> <span class="fu">str_replace</span>(<span class="at">string =</span> county, <span class="at">pattern =</span> <span class="st">" city"</span>, <span class="at">replacement =</span> <span class="st">" City"</span>))</span>
+<span id="cb1-45"><a aria-label="45"></a></span>
+<span id="cb1-46"><a aria-label="46"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-47"><a aria-label="47"></a><span class="do">##  ~ wrangle precipitation data  ----</span></span>
+<span id="cb1-48"><a aria-label="48"></a><span class="do">##~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-49"><a aria-label="49"></a></span>
+<span id="cb1-50"><a aria-label="50"></a>precip_wrangled <span class="ot">&lt;-</span> precip_data <span class="sc">|&gt;</span></span>
+<span id="cb1-51"><a aria-label="51"></a>  </span>
+<span id="cb1-52"><a aria-label="52"></a>  <span class="co"># clean up col names ----</span></span>
+<span id="cb1-53"><a aria-label="53"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-54"><a aria-label="54"></a>  </span>
+<span id="cb1-55"><a aria-label="55"></a>  <span class="co"># rename county col ----</span></span>
+<span id="cb1-56"><a aria-label="56"></a>  <span class="fu">rename</span>(<span class="at">county =</span> name) <span class="sc">|&gt;</span></span>
+<span id="cb1-57"><a aria-label="57"></a>  </span>
+<span id="cb1-58"><a aria-label="58"></a>  <span class="co"># keep only US states (this will filter out DC) ----</span></span>
+<span id="cb1-59"><a aria-label="59"></a>  <span class="fu">filter</span>(state <span class="sc">%in%</span> state.name) <span class="sc">|&gt;</span> </span>
+<span id="cb1-60"><a aria-label="60"></a>  </span>
+<span id="cb1-61"><a aria-label="61"></a>  <span class="co"># update county name so that it matches the spelling in `county_geo` df ----</span></span>
+<span id="cb1-62"><a aria-label="62"></a>  <span class="fu">mutate</span>(<span class="at">county =</span> <span class="fu">str_replace</span>(<span class="at">string =</span> county, <span class="at">pattern =</span> <span class="st">"Dona Ana County"</span>, <span class="at">replacement =</span> <span class="st">"Doña Ana County"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-63"><a aria-label="63"></a>  </span>
+<span id="cb1-64"><a aria-label="64"></a>  <span class="co"># coerce precip &amp; 20th centruy avg from chr to numeric ----</span></span>
+<span id="cb1-65"><a aria-label="65"></a>  <span class="fu">mutate</span>(<span class="at">value =</span> <span class="fu">as.numeric</span>(value),</span>
+<span id="cb1-66"><a aria-label="66"></a>         <span class="at">x1901_2000_mean =</span> <span class="fu">as.numeric</span>(x1901_2000_mean)) <span class="sc">|&gt;</span></span>
+<span id="cb1-67"><a aria-label="67"></a>  </span>
+<span id="cb1-68"><a aria-label="68"></a>  <span class="co"># calculate % change in precip from 20th century avg ----</span></span>
+<span id="cb1-69"><a aria-label="69"></a>  <span class="fu">mutate</span>(<span class="at">perc_change =</span> ((value <span class="sc">-</span> x1901_2000_mean)<span class="sc">/</span>x1901_2000_mean)<span class="sc">*</span><span class="dv">100</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-70"><a aria-label="70"></a>  </span>
+<span id="cb1-71"><a aria-label="71"></a>  <span class="co"># select, rename, reorder cols ----</span></span>
+<span id="cb1-72"><a aria-label="72"></a>  <span class="fu">select</span>(id, state, county, <span class="at">mean_1901_2000 =</span> x1901_2000_mean, <span class="at">precip =</span> value, perc_change, anomaly_1901_2000_base_period)</span>
+<span id="cb1-73"><a aria-label="73"></a></span>
+<span id="cb1-74"><a aria-label="74"></a><span class="do">##~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-75"><a aria-label="75"></a><span class="do">##  ~ join dfs  ----</span></span>
+<span id="cb1-76"><a aria-label="76"></a><span class="do">##~~~~~~~~~~~~~~~~~~</span></span>
+<span id="cb1-77"><a aria-label="77"></a></span>
+<span id="cb1-78"><a aria-label="78"></a><span class="co"># join dfs (be sure to join precip TO sf object, not the other way around; see https://github.com/tidyverse/ggplot2/issues/3936 &amp; https://map-rfun.library.duke.edu/032_thematic_mapping_geom_sf.html)) -------</span></span>
+<span id="cb1-79"><a aria-label="79"></a>joined_precip_geom <span class="ot">&lt;-</span> <span class="fu">full_join</span>(county_geo_wrangled, precip_wrangled) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <!-- CODE EVALUATES FOR USE AND DOES NOT RENDER ON SLIDE -->
 <div class="footer">
@@ -438,20 +441,20 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <hr>
 <div class="cell columns column-output-location">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>base_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(joined_precip_geom) <span class="sc">+</span></span>
-<span id="cb2-2"><a></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> perc_change), <span class="at">linewidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb2-3"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"5-year precipitation compared with the 20th century average"</span>,</span>
-<span id="cb2-4"><a></a>       <span class="at">subtitle =</span> <span class="st">"November 2020 - October 2025"</span>,</span>
-<span id="cb2-5"><a></a>       <span class="at">caption =</span> <span class="st">"Source: National Centers for Environmental Information"</span>) <span class="sc">+</span></span>
-<span id="cb2-6"><a></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
-<span id="cb2-7"><a></a>  <span class="fu">theme</span>(</span>
-<span id="cb2-8"><a></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
-<span id="cb2-9"><a></a>    <span class="at">legend.title =</span> <span class="fu">element_blank</span>(),</span>
-<span id="cb2-10"><a></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>,</span>
-<span id="cb2-11"><a></a>                                <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">0</span>, <span class="at">l =</span> <span class="dv">0</span>))</span>
-<span id="cb2-12"><a></a>  )</span>
-<span id="cb2-13"><a></a></span>
-<span id="cb2-14"><a></a>base_map</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>base_map <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(joined_precip_geom) <span class="sc">+</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> perc_change), <span class="at">linewidth =</span> <span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a aria-label="3"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"5-year precipitation compared with the 20th century average"</span>,</span>
+<span id="cb2-4"><a aria-label="4"></a>       <span class="at">subtitle =</span> <span class="st">"November 2020 - October 2025"</span>,</span>
+<span id="cb2-5"><a aria-label="5"></a>       <span class="at">caption =</span> <span class="st">"Source: National Centers for Environmental Information"</span>) <span class="sc">+</span></span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="fu">theme</span>(</span>
+<span id="cb2-8"><a aria-label="8"></a>    <span class="at">legend.position =</span> <span class="st">"bottom"</span>,</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="at">legend.title =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb2-10"><a aria-label="10"></a>    <span class="at">plot.caption =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>                                <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">5</span>, <span class="at">b =</span> <span class="dv">0</span>, <span class="at">l =</span> <span class="dv">0</span>))</span>
+<span id="cb2-12"><a aria-label="12"></a>  )</span>
+<span id="cb2-13"><a aria-label="13"></a></span>
+<span id="cb2-14"><a aria-label="14"></a>base_map</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div>
@@ -536,7 +539,7 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p>Preview the palette using <code>display.brewer.pal()</code> with our desired number of hues:</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>RColorBrewer<span class="sc">::</span><span class="fu">display.brewer.pal</span>(<span class="at">n =</span> <span class="dv">11</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>RColorBrewer<span class="sc">::</span><span class="fu">display.brewer.pal</span>(<span class="at">n =</span> <span class="dv">11</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -550,8 +553,8 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p>Save the HEX codes to a named object using <code>brewer.pal()</code> (we’ll call this in our plot later):</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a>my_brew_palette11 <span class="ot">&lt;-</span> RColorBrewer<span class="sc">::</span><span class="fu">brewer.pal</span>(<span class="at">n =</span> <span class="dv">11</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span>
-<span id="cb4-2"><a></a>my_brew_palette11</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>my_brew_palette11 <span class="ot">&lt;-</span> RColorBrewer<span class="sc">::</span><span class="fu">brewer.pal</span>(<span class="at">n =</span> <span class="dv">11</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>my_brew_palette11</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "#543005" "#8C510A" "#BF812D" "#DFC27D" "#F6E8C3" "#F5F5F5" "#C7EAE5"
  [8] "#80CDC1" "#35978F" "#01665E" "#003C30"</code></pre>
@@ -565,11 +568,11 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <hr>
 <p><span class="body-text-s">Here, we leverage the awesome <code>{scales}</code> package to add <strong>%s</strong> to the colorbar labels and set our breaks. We also use <code>guides()</code> + <code>guide_colorbar()</code> to update label positioning and colorbar size:</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>base_map <span class="sc">+</span> </span>
-<span id="cb6-2"><a></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colors =</span> my_brew_palette11,</span>
-<span id="cb6-3"><a></a>                       <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
-<span id="cb6-4"><a></a>                       <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">10</span>)) <span class="sc">+</span></span>
-<span id="cb6-5"><a></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorbar</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>base_map <span class="sc">+</span> </span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colors =</span> my_brew_palette11,</span>
+<span id="cb6-3"><a aria-label="3"></a>                       <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
+<span id="cb6-4"><a aria-label="4"></a>                       <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">10</span>)) <span class="sc">+</span></span>
+<span id="cb6-5"><a aria-label="5"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorbar</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="SLIDES-choropleth_files/figure-revealjs/apply-pal-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"></section>
@@ -595,12 +598,12 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p><span class="slide-title2">Rescale the colorbar so that 0 is at the center</span></p>
 <hr>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" data-code-line-numbers="5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a>base_map <span class="sc">+</span> </span>
-<span id="cb7-2"><a></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colors =</span> my_brew_palette11,</span>
-<span id="cb7-3"><a></a>                       <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
-<span id="cb7-4"><a></a>                       <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">10</span>),</span>
-<span id="cb7-5"><a></a>                       <span class="at">values =</span> scales<span class="sc">::</span><span class="fu">rescale</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">40</span>, <span class="dv">0</span>, <span class="dv">20</span>))) <span class="sc">+</span></span>
-<span id="cb7-6"><a></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorbar</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" data-code-line-numbers="5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>base_map <span class="sc">+</span> </span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="fu">scale_fill_gradientn</span>(<span class="at">colors =</span> my_brew_palette11,</span>
+<span id="cb7-3"><a aria-label="3"></a>                       <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
+<span id="cb7-4"><a aria-label="4"></a>                       <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">10</span>),</span>
+<span id="cb7-5"><a aria-label="5"></a>                       <span class="at">values =</span> scales<span class="sc">::</span><span class="fu">rescale</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">40</span>, <span class="dv">0</span>, <span class="dv">20</span>))) <span class="sc">+</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorbar</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="SLIDES-choropleth_files/figure-revealjs/rescale-pal-1.png" class="quarto-figure quarto-figure-center r-stretch" width="960"><aside class="notes">
@@ -640,7 +643,7 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p>Preview the palette using <code>display.brewer.pal()</code> with our desired number of hues:</p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a>RColorBrewer<span class="sc">::</span><span class="fu">display.brewer.pal</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>RColorBrewer<span class="sc">::</span><span class="fu">display.brewer.pal</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -654,8 +657,8 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p>Save the HEX codes to a named object using <code>brewer.pal()</code> (we’ll call this in our plot later):</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a>my_brew_palette10 <span class="ot">&lt;-</span> RColorBrewer<span class="sc">::</span><span class="fu">brewer.pal</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span>
-<span id="cb9-2"><a></a>my_brew_palette10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>my_brew_palette10 <span class="ot">&lt;-</span> RColorBrewer<span class="sc">::</span><span class="fu">brewer.pal</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">name =</span> <span class="st">"BrBG"</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>my_brew_palette10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "#543005" "#8C510A" "#BF812D" "#DFC27D" "#F6E8C3" "#C7EAE5" "#80CDC1"
  [8] "#35978F" "#01665E" "#003C30"</code></pre>
@@ -670,10 +673,10 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <hr>
 <p>We only get 5 bins by default, which means we lose a lot of detail in our map:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a>base_map <span class="sc">+</span> </span>
-<span id="cb11-2"><a></a>  <span class="fu">scale_fill_stepsn</span>(<span class="at">colors =</span> my_brew_palette10,</span>
-<span id="cb11-3"><a></a>                    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb11-4"><a></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorsteps</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>base_map <span class="sc">+</span> </span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="fu">scale_fill_stepsn</span>(<span class="at">colors =</span> my_brew_palette10,</span>
+<span id="cb11-3"><a aria-label="3"></a>                    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb11-4"><a aria-label="4"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorsteps</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="SLIDES-choropleth_files/figure-revealjs/low-res-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"></section>
@@ -687,11 +690,11 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p>Breaks set to a width of <strong>10</strong> <em>(note: 0 not at center)</em></p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a>base_map <span class="sc">+</span> </span>
-<span id="cb12-2"><a></a>  <span class="fu">scale_fill_stepsn</span>(<span class="at">colors =</span> my_brew_palette10,</span>
-<span id="cb12-3"><a></a>                    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
-<span id="cb12-4"><a></a>                    <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">10</span>)) <span class="sc">+</span></span>
-<span id="cb12-5"><a></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorsteps</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" data-code-line-numbers="4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>base_map <span class="sc">+</span> </span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="fu">scale_fill_stepsn</span>(<span class="at">colors =</span> my_brew_palette10,</span>
+<span id="cb12-3"><a aria-label="3"></a>                    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
+<span id="cb12-4"><a aria-label="4"></a>                    <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">10</span>)) <span class="sc">+</span></span>
+<span id="cb12-5"><a aria-label="5"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorsteps</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -705,12 +708,12 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 <p>Breaks set to a width of <strong>5</strong> &amp; rescaled with 0 at center <em>(note: <code>{ggplot2}</code> interpolates colors to create our scale)</em></p>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" data-code-line-numbers="4-5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a>base_map <span class="sc">+</span> </span>
-<span id="cb13-2"><a></a>  <span class="fu">scale_fill_stepsn</span>(<span class="at">colors =</span> my_brew_palette10,</span>
-<span id="cb13-3"><a></a>                    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
-<span id="cb13-4"><a></a>                    <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">5</span>),</span>
-<span id="cb13-5"><a></a>                    <span class="at">values =</span> scales<span class="sc">::</span><span class="fu">rescale</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">40</span>, <span class="dv">0</span>, <span class="dv">20</span>))) <span class="sc">+</span> </span>
-<span id="cb13-6"><a></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorsteps</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" data-code-line-numbers="4-5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>base_map <span class="sc">+</span> </span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="fu">scale_fill_stepsn</span>(<span class="at">colors =</span> my_brew_palette10,</span>
+<span id="cb13-3"><a aria-label="3"></a>                    <span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_percent</span>(<span class="at">scale =</span> <span class="dv">1</span>),</span>
+<span id="cb13-4"><a aria-label="4"></a>                    <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_width</span>(<span class="at">width =</span> <span class="dv">5</span>),</span>
+<span id="cb13-5"><a aria-label="5"></a>                    <span class="at">values =</span> scales<span class="sc">::</span><span class="fu">rescale</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">40</span>, <span class="dv">0</span>, <span class="dv">20</span>))) <span class="sc">+</span> </span>
+<span id="cb13-6"><a aria-label="6"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_colorsteps</span>(<span class="at">barwidth =</span> <span class="dv">25</span>, <span class="at">barheight =</span> <span class="fl">0.75</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -779,10 +782,7 @@ Let’s explore county-level precipitation data using a choropleth map. Importan
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_49a4744f" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_c78fc032" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 

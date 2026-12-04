@@ -7,8 +7,8 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-33269adcf1721b81efc5ea7fcfe7f0ee.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-4f49d933d7b24259f59a642e5d060301.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
 
   <title>EDS 240 – lab-slides-alt-text</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,10 +20,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -203,7 +206,7 @@
 <p><span class="custom-title">EDS 240: Lab 2</span></p>
 <p><span class="custom-subtitle"><em>Alt Text</em></span></p>
 <hr class="hr-dark-blue">
-<p><span class="custom-subtitle3">Week 2 | January 15<sup>th</sup>, 2026</span></p>
+<p><span class="custom-subtitle3">Week 2 | January 14<sup>th</sup>, 2027</span></p>
 </section>
 <section id="what-is-alt-text" class="slide level2" data-menu-title="What is alt text?">
 <h2></h2>
@@ -439,14 +442,14 @@
 <ol type="1">
 <li>If you’re rendering ggplot (or other data visualization) code within a <code>.qmd</code> file, add the <code>fig-alt</code> code chunk option:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a></a><span class="in">```{r}</span></span>
-<span id="cb1-2"><a></a><span class="co">#| eval: true</span></span>
-<span id="cb1-3"><a></a><span class="co">#| echo: false</span></span>
-<span id="cb1-4"><a></a><span class="co">#| fig-cap: "Figure caption text goes here"</span></span>
-<span id="cb1-5"><a></a><span class="co">#| fig-alt: "Alt text goes here"</span></span>
-<span id="cb1-6"><a></a><span class="fu">ggplot</span>(...) <span class="sc">+</span></span>
-<span id="cb1-7"><a></a>  geom_<span class="sc">*</span>()</span>
-<span id="cb1-8"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a aria-label="1"></a><span class="in">```{r}</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="co">#| fig-cap: "Figure caption text goes here"</span></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">#| fig-alt: "Alt text goes here"</span></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="fu">ggplot</span>(...) <span class="sc">+</span></span>
+<span id="cb1-7"><a aria-label="7"></a>  geom_<span class="sc">*</span>()</span>
+<span id="cb1-8"><a aria-label="8"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><br></p>
 <ol start="2" type="1">
 <li>If you’ve save your data visualization as an image file, you can embed it in a <code>.qmd</code> file using either <strong>markdown</strong> or <strong>html</strong> syntax:</li>
@@ -472,23 +475,23 @@
 <h2></h2>
 <p><span class="slide-title">Adding alt text (ggplot example)</span></p>
 <hr>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a></a><span class="in">```{r}</span></span>
-<span id="cb4-2"><a></a><span class="co">#| eval: true</span></span>
-<span id="cb4-3"><a></a><span class="co">#| echo: true</span></span>
-<span id="cb4-4"><a></a><span class="co">#| fig-cap: "Boxplot of penguin flipper lengths"</span></span>
-<span id="cb4-5"><a></a><span class="co">#| fig-alt: "A boxplot of penguin flipper lengths where Gentoo penguins have flipper lengths that are about 12% larger than Adelie or Chinstrap penguins."</span></span>
-<span id="cb4-6"><a></a></span>
-<span id="cb4-7"><a></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb4-8"><a></a><span class="fu">library</span>(palmerpenguins)</span>
-<span id="cb4-9"><a></a></span>
-<span id="cb4-10"><a></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> flipper_length_mm)) <span class="sc">+</span></span>
-<span id="cb4-11"><a></a>  <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">color =</span> species), <span class="at">width =</span> <span class="fl">0.3</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb4-12"><a></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">color =</span> species), <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>, <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">seed =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb4-13"><a></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"darkorange"</span>,<span class="st">"purple"</span>,<span class="st">"cyan4"</span>)) <span class="sc">+</span></span>
-<span id="cb4-14"><a></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>,</span>
-<span id="cb4-15"><a></a>       <span class="at">y =</span> <span class="st">"Flipper length (mm)"</span>) <span class="sc">+</span></span>
-<span id="cb4-16"><a></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb4-17"><a></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a aria-label="1"></a><span class="in">```{r}</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">#| eval: true</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="co">#| echo: true</span></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#| fig-cap: "Boxplot of penguin flipper lengths"</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#| fig-alt: "A boxplot of penguin flipper lengths where Gentoo penguins have flipper lengths that are about 12% larger than Adelie or Chinstrap penguins."</span></span>
+<span id="cb4-6"><a aria-label="6"></a></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="fu">library</span>(palmerpenguins)</span>
+<span id="cb4-9"><a aria-label="9"></a></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="fu">ggplot</span>(<span class="at">data =</span> penguins, <span class="fu">aes</span>(<span class="at">x =</span> species, <span class="at">y =</span> flipper_length_mm)) <span class="sc">+</span></span>
+<span id="cb4-11"><a aria-label="11"></a>  <span class="fu">geom_boxplot</span>(<span class="fu">aes</span>(<span class="at">color =</span> species), <span class="at">width =</span> <span class="fl">0.3</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb4-12"><a aria-label="12"></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">color =</span> species), <span class="at">alpha =</span> <span class="fl">0.5</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>, <span class="at">position =</span> <span class="fu">position_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">seed =</span> <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"darkorange"</span>,<span class="st">"purple"</span>,<span class="st">"cyan4"</span>)) <span class="sc">+</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Species"</span>,</span>
+<span id="cb4-15"><a aria-label="15"></a>       <span class="at">y =</span> <span class="st">"Flipper length (mm)"</span>) <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb4-17"><a aria-label="17"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 <img data-src="LAB-SLIDES-alt-text_files/figure-revealjs/unnamed-chunk-7-1.png" alt="A boxplot of penguin flipper lengths where Gentoo penguins have flipper lengths that are about 12% larger than Adelie or Chinstrap penguins." width="960" class="r-stretch quarto-figure-left"><p class="caption">Boxplot of penguin flipper lengths</p></section>
 <section id="checking-alt-text" class="slide level2" data-menu-title="Checking your alt text">

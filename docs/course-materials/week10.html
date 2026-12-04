@@ -2,21 +2,24 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Wednesday March 11th, 2026">
+<meta name="description" content="Wednesday March 10th, 2027">
 
-<title>Data visualization in JavaScript, with Dr.&nbsp;Allison Horst, Wrap-up – EDS 240</title>
+<title>scrollytelling, Wrap-up – EDS 240</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -41,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ee4c798a696f410de894479ed283eeec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17e5a23d094ee4d3ea1f9bf67e0e3d54.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4e1b28aa95ef87a6fbeb0939749c1673.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-0bbd65b6c187d92688a074ea8b4d5720.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -100,7 +103,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://docs.google.com/document/d/19Fr6XxobSM7OAdqcpZ7AyZ4qGHO5iLyS6iGEkP4W7SU/edit?usp=sharing" target="_blank"> 
+    <a class="nav-link" href="https://docs.google.com/document/d/1OfCFI4F8coNeGO8RQEPCPWmhjpjgo5vPvPrAexyojT0/edit?usp=sharing" target="_blank"> 
 <span class="menu-text">syllabus</span></a>
   </li>  
   <li class="nav-item dropdown ">
@@ -146,7 +149,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../course-materials/week10.html">
- <span class="dropdown-text">week 10 (3/11) - <strong>OJS, wrap-up</strong></span></a>
+ <span class="dropdown-text">week 10 (3/11) - <strong>Scrollytelling, wrap-up</strong></span></a>
   </li>  
     </ul>
   </li>
@@ -209,11 +212,11 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
-      <h1 class="title">Data visualization in JavaScript, with Dr.&nbsp;Allison Horst, Wrap-up</h1>
+      <h1 class="title">scrollytelling, Wrap-up</h1>
             <p class="subtitle lead">Week 10</p>
                   <div>
         <div class="description">
-          Wednesday March 11<sup>th</sup>, 2026
+          Wednesday March 10<sup>th</sup>, 2027
         </div>
       </div>
                 </div>
@@ -236,10 +239,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#pre-class-prep" id="toc-pre-class-prep" class="nav-link active" data-scroll-target="#pre-class-prep"><i class="fa-solid fa-clipboard-list" title="a clipboard with a To Do list" aria-label="clipboard-list"></i> Pre-class Prep</a>
-  <ul class="collapse">
-  <li><a href="#a.-optional-create-a-free-observable-account" id="toc-a.-optional-create-a-free-observable-account" class="nav-link" data-scroll-target="#a.-optional-create-a-free-observable-account">A. (Optional) Create a free Observable account</a></li>
-  </ul></li>
+  <li><a href="#pre-class-prep" id="toc-pre-class-prep" class="nav-link active" data-scroll-target="#pre-class-prep"><i class="fa-solid fa-clipboard-list" title="a clipboard with a To Do list" aria-label="clipboard-list"></i> Pre-class Prep</a></li>
   <li><a href="#lecture-materials" id="toc-lecture-materials" class="nav-link" data-scroll-target="#lecture-materials"><i class="fa-solid fa-person-chalkboard" title="a person pointing at a chalkboard" aria-label="person-chalkboard"></i> Lecture Materials</a></li>
   <li><a href="#pre-lab-prep" id="toc-pre-lab-prep" class="nav-link" data-scroll-target="#pre-lab-prep"><i class="fa-solid fa-clipboard-list" title="a clipboard with a To Do list" aria-label="clipboard-list"></i> Pre-lab Prep</a></li>
   <li><a href="#lab-materials" id="toc-lab-materials" class="nav-link" data-scroll-target="#lab-materials"><i class="fa-solid fa-comments" title="two speech bubbles" aria-label="comments"></i> Lab Materials</a></li>
@@ -268,11 +268,16 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="pre-class-prep" class="level2">
 <h2 class="anchored" data-anchor-id="pre-class-prep"><i class="fa-solid fa-clipboard-list" title="a clipboard with a To Do list" aria-label="clipboard-list"></i> Pre-class Prep</h2>
-<section id="a.-optional-create-a-free-observable-account" class="level3">
-<h3 class="anchored" data-anchor-id="a.-optional-create-a-free-observable-account">A. (Optional) Create a free Observable account</h3>
-<p>You’ll be following along and adding your own code in&nbsp;this <a href="https://observablehq.com/@allisonhorst/eds-240-data-viz-in-plot-2026" target="_blank">Observable Notebook</a> to create interactive charts with the Plot library in JavaScript. You don’t need an account to work in the notebook; editing&nbsp;a notebook while logged out puts you in “tinker mode” where you can test and see changes, but your changes won’t be saved.</p>
-<p>If you do want to keep your work from today’s session, you can create a free account on Observable (<a href="https://observablehq.com/" target="_blank">observablehq.com</a>), then fork the notebook above to create your own stored copy. Allison will show you how to fork a notebook at the start of the session. You’re welcome to work in either tinker mode (no account needed) or your own forked copy today, but if you want to take the forking route please create your Observable account before class since you’ll jump quickly into the code.</p>
-</section>
+<p>None!</p>
+<!--
+
+### A. (Optional) Create a free Observable account 
+
+You'll be following along and adding your own code in this [Observable Notebook](https://observablehq.com/@allisonhorst/eds-240-data-viz-in-plot-2026){target="_blank"} to create interactive charts with the Plot library in JavaScript. You don't need an account to work in the notebook; editing a notebook while logged out puts you in "tinker mode" where you can test and see changes, but your changes won't be saved.
+
+If you do want to keep your work from today's session, you can create a free account on Observable ([observablehq.com](https://observablehq.com/){target="_blank"}), then fork the notebook above to create your own stored copy. Allison will show you how to fork a notebook at the start of the session. You're welcome to work in either tinker mode (no account needed) or your own forked copy today, but if you want to take the forking route please create your Observable account before class since you'll jump quickly into the code.
+
+-->
 </section>
 <section id="lecture-materials" class="level2">
 <h2 class="anchored" data-anchor-id="lecture-materials"><i class="fa-solid fa-person-chalkboard" title="a person pointing at a chalkboard" aria-label="person-chalkboard"></i> Lecture Materials</h2>
@@ -291,8 +296,8 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><em>NA</em></td>
-<td><a href="https://observablehq.com/@allisonhorst/eds-240-data-viz-in-plot-2026" target="_blank">EDS 240 (2026 edition): Data visualization in JavaScript (Follow-along version)</a></td>
+<td><a href="https://charliejhadley.github.io/you-should-have-a-fave-data-story/">You should have a favorite data story</a></td>
+<td><a href="../course-materials/lab/LAB-EXERCISE-scrollytelling.html" target="_blank">Scrollytelling Tutorial</a></td>
 <td><em>NA</em></td>
 </tr>
 <tr class="even">
@@ -324,9 +329,9 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td>Scrollytelling Continued!</td>
+<td>Coming Soon!</td>
 <td><em>NA</em></td>
-<td><a href="../course-materials/lab/LAB-EXERCISE-scrollytelling.html" target="_blank">Scrollytelling Tutorial</a></td>
+<td><a href="" target="_blank">Coming Soon!</a></td>
 </tr>
 </tbody>
 </table>
@@ -352,20 +357,20 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>FPM</td>
 <td><a href="../course-materials/assignments/FPM4.html">Final Project Milestone #4</a></td>
-<td>Wed 02/25/2026</td>
-<td>Sun 03/08/2026, 11:59pm PT</td>
+<td>Wed 02/24/2027</td>
+<td>Sun 03/07/2027, 11:59pm PT</td>
 </tr>
 <tr class="even">
 <td>SR</td>
 <td><a href="../course-materials/assignments/SR3.html">End-of-course reflection (SR #3)</a></td>
-<td>Wed 03/11/2026</td>
-<td>Fri 03/14/2026, 11:59pm PT</td>
+<td>Wed 03/10/2027</td>
+<td>Fri 03/13/2027, 11:59pm PT</td>
 </tr>
 <tr class="odd">
 <td>FPM</td>
 <td><a href="../course-materials/assignments/FPM5.html">Final Project Milestone #5</a></td>
-<td>Wed 03/11/2026</td>
-<td>Thu 03/19/2026, 1:00 pm PT</td>
+<td>Wed 03/10/2027</td>
+<td>Thu 03/18/2027, 1:00 pm PT</td>
 </tr>
 </tbody>
 </table>

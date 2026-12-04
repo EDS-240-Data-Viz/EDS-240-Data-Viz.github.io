@@ -7,10 +7,10 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-33269adcf1721b81efc5ea7fcfe7f0ee.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-4f49d933d7b24259f59a642e5d060301.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+  <meta name="generator" content="quarto-1.10.18">
 
   <title>EDS 240 – slides-good-viz</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,10 +22,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -194,8 +197,8 @@
       margin-right: 0; 
     }
   </style>
-  <link href="../../site_libs/countdown-0.4.0/countdown.css" rel="stylesheet">
-  <script src="../../site_libs/countdown-0.4.0/countdown.js"></script>
+  <link href="../../site_libs/countdown-0.6.0/countdown.css" rel="stylesheet">
+  <script src="../../site_libs/countdown-0.6.0/countdown.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -207,7 +210,7 @@
 <p><span class="custom-title">EDS 240: Lecture 4.1</span></p>
 <p><span class="custom-subtitle"><em>What makes a good data viz?</em></span></p>
 <hr class="hr-teal">
-<p><span class="custom-subtitle3">Week 4 | January 28<sup>th</sup>, 2026</span></p>
+<p><span class="custom-subtitle3">Week 4 | January 27<sup>th</sup>, 2027</span></p>
 </section>
 <section id="looking-forward" class="slide level2" data-menu-title="Looking forward">
 <h2></h2>
@@ -248,10 +251,7 @@
 
 <img data-src="../images/lecture-slides/design-game.png" class="quarto-figure quarto-figure-center r-stretch" style="width:100.0%"><div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_e7912b4b" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">06</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_48e74dca" minutes="6" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -380,10 +380,10 @@ Simplify plots to reduce eye movement &amp; improve readability / interpretabili
 <hr>
 <p>Ask yourself, <em>“Does this legend provide additional information that I can’t get elsewhere?”</em>. If not, remove a legend using:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>plot <span class="sc">+</span></span>
-<span id="cb1-2"><a></a>  <span class="fu">theme</span>(</span>
-<span id="cb1-3"><a></a>    <span class="at">legend.position =</span> <span class="st">"none"</span></span>
-<span id="cb1-4"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>plot <span class="sc">+</span></span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="fu">theme</span>(</span>
+<span id="cb1-3"><a aria-label="3"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span></span>
+<span id="cb1-4"><a aria-label="4"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="columns">
@@ -453,10 +453,10 @@ Simplify plots to reduce eye movement &amp; improve readability / interpretabili
 <hr>
 <p>Reduce eye movement by updating the legend position (e.g.&nbsp;move it onto the plot panel):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a>plot <span class="sc">+</span> </span>
-<span id="cb2-2"><a></a>  <span class="fu">theme</span>(</span>
-<span id="cb2-3"><a></a>    <span class="at">legend.position =</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="fl">0.85</span>, <span class="at">y =</span> <span class="fl">0.15</span>) <span class="co"># you'll need to adjust these values for your plot; values range from 0 - 1</span></span>
-<span id="cb2-4"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>plot <span class="sc">+</span> </span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="fu">theme</span>(</span>
+<span id="cb2-3"><a aria-label="3"></a>    <span class="at">legend.position =</span> <span class="fu">c</span>(<span class="at">x =</span> <span class="fl">0.85</span>, <span class="at">y =</span> <span class="fl">0.15</span>) <span class="co"># you'll need to adjust these values for your plot; values range from 0 - 1</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -494,9 +494,9 @@ Simplify plots to reduce eye movement &amp; improve readability / interpretabili
 <hr>
 <p>Reduce eye movement and excess ink by including legend info in the plot (sub)title (here, using the <a href="https://wilkelab.org/ggtext/" target="_blank"><code>{ggtext}</code> package</a>; minimal code example, below):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a>plot <span class="sc">+</span></span>
-<span id="cb3-2"><a></a>  <span class="fu">labs</span>(<span class="at">subtitle =</span> <span class="st">"Some subtitle text where &lt;span style='color:red;'&gt;**these words**&lt;/span&gt; are bolded and red"</span>) <span class="sc">+</span></span>
-<span id="cb3-3"><a></a>  <span class="fu">theme</span>(<span class="at">plot.subtitle =</span> ggtext<span class="sc">::</span><span class="fu">element_markdown</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>plot <span class="sc">+</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  <span class="fu">labs</span>(<span class="at">subtitle =</span> <span class="st">"Some subtitle text where &lt;span style='color:red;'&gt;**these words**&lt;/span&gt; are bolded and red"</span>) <span class="sc">+</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="fu">theme</span>(<span class="at">plot.subtitle =</span> ggtext<span class="sc">::</span><span class="fu">element_markdown</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="columns">
@@ -534,9 +534,9 @@ Simplify plots to reduce eye movement &amp; improve readability / interpretabili
 <hr>
 <p>Reduce eye movement and excess ink by including legend info as direct labels on the plot (here, using the <a href="https://allancameron.github.io/geomtextpath/" target="_blank"><code>{geomtextpath}</code> package</a>; minimal code example, below):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm, <span class="at">color =</span> species, <span class="at">shape =</span> species)) <span class="sc">+</span></span>
-<span id="cb4-2"><a></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb4-3"><a></a>  geomtextpath<span class="sc">::</span><span class="fu">geom_labelsmooth</span>(<span class="fu">aes</span>(<span class="at">label =</span> species), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">size =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">ggplot</span>(penguins, <span class="fu">aes</span>(<span class="at">x =</span> bill_length_mm, <span class="at">y =</span> bill_depth_mm, <span class="at">color =</span> species, <span class="at">shape =</span> species)) <span class="sc">+</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  geomtextpath<span class="sc">::</span><span class="fu">geom_labelsmooth</span>(<span class="fu">aes</span>(<span class="at">label =</span> species), <span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">size =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 <div class="columns">
@@ -609,10 +609,7 @@ Simplify plots to reduce eye movement &amp; improve readability / interpretabili
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_a9bad5b7" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">02</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_6815fa45" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -723,10 +720,10 @@ Example from [Fundamentals of Data Visualization](https://clauswilke.com/dataviz
 </div><div class="column" style="width:50%;">
 <p><span class="body-text-s"><em>A minimal code example:</em></span></p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a>plot <span class="sc">+</span> </span>
-<span id="cb5-2"><a></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
-<span id="cb5-3"><a></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">16</span>) <span class="sc">+</span></span>
-<span id="cb5-4"><a></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">21</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>plot <span class="sc">+</span> </span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">16</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">21</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
 <div class="footer">
@@ -817,9 +814,9 @@ Draw attention to important information / values
 <hr>
 <p>Or add annotations to your plots to call attention to data of interest (here, shown using the <a href="https://ggforce.data-imaginist.com/index.html" target="_blank"><code>{ggforce}</code> package</a>; minimal code example, below):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a>plot <span class="sc">+</span> </span>
-<span id="cb6-2"><a></a>  ggforce<span class="sc">::</span><span class="fu">geom_mark_ellipse</span>(<span class="fu">aes</span>(<span class="at">filter =</span> species <span class="sc">==</span> <span class="st">"Gentoo"</span>, <span class="at">label =</span> <span class="st">"Gentoo penguins"</span>, </span>
-<span id="cb6-3"><a></a>                                 <span class="at">description =</span> <span class="st">"This species tends to have..."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>plot <span class="sc">+</span> </span>
+<span id="cb6-2"><a aria-label="2"></a>  ggforce<span class="sc">::</span><span class="fu">geom_mark_ellipse</span>(<span class="fu">aes</span>(<span class="at">filter =</span> species <span class="sc">==</span> <span class="st">"Gentoo"</span>, <span class="at">label =</span> <span class="st">"Gentoo penguins"</span>, </span>
+<span id="cb6-3"><a aria-label="3"></a>                                 <span class="at">description =</span> <span class="st">"This species tends to have..."</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><br></p>
 
@@ -1394,10 +1391,7 @@ Let’s consider some example data visualizations together
 </div></div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_09f1350c" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">02</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_6c589748" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -1438,10 +1432,7 @@ Let’s consider some example data visualizations together
 </div></div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_c47ff71b" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">02</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_91ae21df" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -1475,10 +1466,7 @@ Let’s consider some example data visualizations together
 </div></div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_64744219" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">02</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_86f7b2d3" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 <!-- --- -->
@@ -1536,10 +1524,7 @@ Let’s consider some example data visualizations together
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_78e3e978" data-update-every="1" data-play-sound="true" tabindex="0" style="right:0;bottom:0;font-size:2em;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
+<countdown-timer class="countdown" id="timer_d8d9c3e2" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FFFFFF;--countdown-color-text:#7aa81e;--countdown-color-running-background:#7aa81e;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#ffa07a;--countdown-color-finished-text:#FFFFFF;"></countdown-timer>
 </div>
 </div>
 <!-- ##  {#end-break data-menu-title="# END #" background="#047C90"} -->
